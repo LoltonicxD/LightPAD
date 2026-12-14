@@ -64,6 +64,16 @@ Référence : [Remote Inputs OSC dans le manuel grandMA3](https://help.malightin
 2. Ouvrir l'adresse affichée par le pont dans Safari ou Chrome.
 3. Pour l'avoir comme une appli : menu Partager → **Sur l'écran d'accueil** (iPad) ou menu ⋮ → **Installer l'application** (Android). Elle s'ouvre alors en plein écran, en paysage.
 
+### Appli Android (APK)
+
+Au lieu du navigateur, la tablette Android peut utiliser l'appli LightPAD :
+
+1. Sur la tablette, ouvrir [la dernière version](https://github.com/LoltonicxD/LightPAD/releases/latest/download/LightPAD.apk) et télécharger `LightPAD.apk`.
+2. L'ouvrir et autoriser l'installation d'applis depuis le navigateur quand Android le demande.
+3. Au lancement, entrer l'adresse IP du PC (affichée par `npm start`) et le port, puis **Se connecter**. L'adresse est retenue pour la prochaine fois. La touche Retour ramène à cet écran.
+
+L'appli reste en plein écran, en paysage, et empêche la tablette de se mettre en veille. Le pont doit toujours tourner sur le PC. Le code est dans `android/`, et chaque modification de ce dossier construit un nouvel APK sur GitHub (onglet Releases).
+
 ## Réglages (`config.json`)
 
 Copier `config.default.json` en `config.json` et ne garder que ce qu'on veut changer :

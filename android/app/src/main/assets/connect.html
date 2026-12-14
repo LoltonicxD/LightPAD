@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>LightPAD</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0d0f12; color: #e8ecf1;
+      font: 16px/1.3 system-ui, Roboto, sans-serif; }
+    body { display: flex; align-items: center; justify-content: center; padding: 24px; }
+    form { width: 100%; max-width: 460px; background: #161a20; border: 1px solid #2a313b;
+      border-radius: 14px; padding: 28px; }
+    h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: .04em; }
+    h1 span { color: #f5b301; }
+    p { margin: 0 0 20px; color: #8b95a3; font-size: 14px; }
+    label { display: block; margin: 14px 0 6px; font-size: 13px; color: #8b95a3; }
+    .row { display: flex; gap: 10px; }
+    .row > div:first-child { flex: 1; }
+    .row > div:last-child { width: 110px; }
+    input { width: 100%; height: 48px; padding: 0 12px; border-radius: 8px; border: 1px solid #2a313b;
+      background: #050607; color: #e8ecf1; font: 18px ui-monospace, monospace; }
+    input:focus { outline: none; border-color: #f5b301; }
+    button { width: 100%; height: 52px; margin-top: 22px; border: 0; border-radius: 8px;
+      background: #2fbf71; color: #04170c; font: 700 17px system-ui, sans-serif; }
+    button:active { transform: scale(.98); }
+    .error { display: none; margin: 0 0 16px; padding: 10px 12px; border-radius: 8px;
+      background: rgba(229, 72, 77, .15); border: 1px solid #5a2326; color: #ff9b9e; font-size: 14px; }
+    .hint { margin-top: 18px; font-size: 13px; color: #8b95a3; }
+  </style>
+</head>
+<body>
+  <form id="f" autocomplete="off">
+    <h1>Light<span>PAD</span></h1>
+    <p>Connexion au PC qui fait tourner grandMA3 onPC et le pont LightPAD.</p>
+    <div class="error" id="err"></div>
+    <div class="row">
+      <div>
+        <label for="ip">Adresse IP du PC</label>
+        <input id="ip" inputmode="decimal" placeholder="192.168.1.20" required>
+      </div>
+      <div>
+        <label for="port">Port</label>
+        <input id="port" inputmode="numeric" value="8080" required>
+      </div>
+    </div>
+    <label for="pin">Code PIN (si configuré)</label>
+    <input id="pin" inputmode="numeric" placeholder="facultatif">
+    <button type="submit">Se connecter</button>
+    <div class="hint">L'adresse s'affiche dans la fenêtre du pont quand tu lances <b>npm start</b> sur le PC.
+      La tablette et le PC doivent être sur le même Wi-Fi. Touche Retour pour revenir ici.</div>
+  </form>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const last = q.get('last');
+    if (last) {
+      try {
+        const u = new URL(last);
+        document.getElementById('ip').value = u.hostname;
+        document.getElementById('port').value = u.port || '80';
+        document.getElementById('pin').value = u.searchParams.get('pin') || '';
+      } catch (e) {}
+    }
+    const error = q.get('error');
+    if (error) {
+      const el = document.getElementById('err');
+      el.textContent = error;
+      el.style.display = 'block';
+    }
+    document.getElementById('f').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ip = document.getElementById('ip').value.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+      const port = document.getElementById('port').value.trim() || '8080';
+      const pin = document.getElementById('pin').value.trim();
+      if (!ip) return;
+      const url = `http://${ip}:${port}/${pin ? `?pin=${encodeURIComponent(pin)}` : ''}`;
+      location.href = `lightpad://connect?url=${encodeURIComponent(url)}`;
+    });
+  </script>
+</body>
+</html>

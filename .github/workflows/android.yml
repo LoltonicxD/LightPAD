@@ -1,0 +1,73 @@
+name: Android APK
+
+on:
+  push:
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      LIGHTPAD_BUILD_NUMBER: ${{ github.run_number }}
+      KEYSTORE_B64: ${{ secrets.LIGHTPAD_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Load signing key
+        if: env.KEYSTORE_B64 != ''
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/lightpad.jks"
+          echo "LIGHTPAD_KEYSTORE_FILE=$RUNNER_TEMP/lightpad.jks" >> "$GITHUB_ENV"
+          echo "LIGHTPAD_KEYSTORE_PASSWORD=${{ secrets.LIGHTPAD_KEYSTORE_PASSWORD }}" >> "$GITHUB_ENV"
+          echo "LIGHTPAD_KEY_ALIAS=${{ secrets.LIGHTPAD_KEY_ALIAS }}" >> "$GITHUB_ENV"
+          echo "LIGHTPAD_KEY_PASSWORD=${{ secrets.LIGHTPAD_KEY_PASSWORD }}" >> "$GITHUB_ENV"
+
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk LightPAD.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LightPAD-apk
+          path: LightPAD.apk
+
+      - name: Publish release (main)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "apk-v0.2.${{ github.run_number }}" LightPAD.apk \
+            --target "$GITHUB_SHA" --latest \
+            --title "LightPAD Android 0.2.${{ github.run_number }}" \
+            --notes "APK Android de LightPAD. Télécharge LightPAD.apk sur la tablette et ouvre-le pour l'installer."
+
+      - name: Publish dev build (other branches)
+        if: github.ref != 'refs/heads/main' && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk-dev --cleanup-tag --yes || true
+          gh release create apk-dev LightPAD.apk \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "LightPAD Android (version de test)" \
+            --notes "Version de test construite depuis la branche ${GITHUB_REF_NAME}."
