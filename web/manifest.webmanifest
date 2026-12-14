@@ -1,0 +1,13 @@
+{
+  "name": "LightPAD",
+  "short_name": "LightPAD",
+  "description": "Surface de contrôle tablette pour grandMA3 onPC",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0d0f12",
+  "theme_color": "#0d0f12",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
