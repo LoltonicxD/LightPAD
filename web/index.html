@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LightPAD">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>LightPAD</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="dot" id="status" title="Déconnecté"></span>LightPAD</div>
+    <div class="page-ctl">
+      <button class="btn small" id="pageDown" aria-label="Page précédente">&#9664;</button>
+      <div class="page-label">Page <span id="pageNum">1</span></div>
+      <button class="btn small" id="pageUp" aria-label="Page suivante">&#9654;</button>
+    </div>
+    <div class="cmdline" id="cmdline" aria-live="polite"><span class="placeholder">Ligne de commande</span></div>
+    <button class="btn small" id="toggleKeys" aria-pressed="true">Clavier</button>
+    <button class="btn small" id="fullscreen" aria-label="Plein écran">&#x26F6;</button>
+  </header>
+
+  <main class="layout">
+    <section class="executors">
+      <div id="buttonRows"></div>
+      <div class="faders" id="faders"></div>
+    </section>
+
+    <aside class="keypad" id="keypad">
+      <div class="keys" id="keys"></div>
+      <form class="typed" id="typedForm" autocomplete="off">
+        <input id="typed" type="text" placeholder="Taper une commande…" enterkeyhint="send" spellcheck="false">
+      </form>
+      <div class="log" id="log"></div>
+    </aside>
+  </main>
+
+  <div class="overlay" id="overlay">
+    <div class="overlay-box">
+      <div class="spinner"></div>
+      <p id="overlayText">Connexion au PC…</p>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "httpPort": 8080,
+  "pin": "",
+  "ma": {
+    "host": "127.0.0.1",
+    "port": 8000,
+    "prefix": "",
+    "faderRange": 100
+  },
+  "feedback": {
+    "enabled": true,
+    "port": 8001
+  },
+  "ui": {
+    "page": 1,
+    "faders": { "first": 201, "count": 10 },
+    "faderButtons": [
+      { "label": "Go+", "cmd": "Go+ Page {page}.{exec}" },
+      { "label": "Pause", "cmd": "Pause Page {page}.{exec}" },
+      { "label": "Key", "key": true }
+    ],
+    "buttonRows": [
+      { "first": 401, "count": 10 },
+      { "first": 301, "count": 10 }
+    ]
+  }
+}
