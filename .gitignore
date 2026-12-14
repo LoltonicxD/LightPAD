@@ -1,3 +1,9 @@
 node_modules/
 config.json
 .DS_Store
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.jks
+!android/app/lightpad-debug.jks
